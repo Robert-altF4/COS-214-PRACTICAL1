@@ -11,12 +11,11 @@ class Transformation {
     protected: 
         std::string name;
     public: 
-        Transformation(std::string s);
-        Transformation* clone();
-        std::vector<std::string> apply(std::vector<std::string>);
+        Transformation(std::string);
+        virtual Transformation* clone() =0;
+        virtual std::vector<std::string> apply(std::vector<std::string>) = 0;
         std::string getName();
         virtual ~Transformation();
-
 };
 
 

@@ -6,6 +6,7 @@
 class PostgresConnector : public Connector{
     public:
         virtual std::vector<std::string> extract();
+        PostgresConnector();
 
 };
 

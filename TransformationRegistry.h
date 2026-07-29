@@ -15,7 +15,7 @@ class TransformationRegistry : Transformation {
         virtual ~TransformationRegistry();
 
     private:
-        std::map<std::string, Transformation*> prototypes();
+        std::map<std::string, Transformation*> prototypes;
 };
 
 

@@ -18,5 +18,19 @@ class Transformation {
         virtual ~Transformation();
 };
 
+class AggregationByRegionStep : Transformation {
+    public: 
+        AggregationByRegionStep();    
+        Transformation* clone() override;
+        std::vector<std::string> apply(std::vector<std::string>) override;
+};
+
+class DeduplicateStep : Transformation {
+    public: 
+        DeduplicateStep();
+        Transformation* clone() override;
+        std::vector<std::string> apply(std::vector<std::string>) override;
+};
+
 
 #endif

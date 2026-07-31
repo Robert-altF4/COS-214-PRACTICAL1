@@ -2,7 +2,7 @@
 #define BATCHPIPELINE_H
 #include "Pipeline.h"
 
-class BatchPipeline : Pipeline {
+class BatchPipeline : public Pipeline {
     protected:
         void extract();
         void load();

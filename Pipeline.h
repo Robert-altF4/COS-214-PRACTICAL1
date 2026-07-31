@@ -7,8 +7,8 @@
 #include <map>;
 
 #include "Transformation.h"
-//#include "ConnectorFactory.h"
-//#include "RunCheckpoint"
+#include "ConnectorFactory.h"
+#include "RunCheckpoint.h"
 
 class Pipeline 
 {
@@ -17,22 +17,21 @@ class Pipeline
         std::vector<Transformation*> steps;
         int stage;
         std::vector<std::string> records;
+
         void connect();
-        void extract();
+        virtual void extract() = 0;
         void transform(); 
-        void load();
+        virtual void load() = 0;
 
     public: 
         Pipeline(ConnectorFactory*);
         void run();
         void addStep(Transformation*);
         RunCheckpoint* createCheckpoint();
-        void restore(RunCheckpoint*); 
+        void restore(RunCheckpoint*);
         virtual ~Pipeline();
 
-}
-
-
+};
 
 
 #endif

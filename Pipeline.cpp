@@ -1,4 +1,5 @@
 #include "Pipeline.h"
+#include "RunCheckpoint.h"
 
 Pipeline::Pipeline(ConnectorFactory* x){
     this->factory = x;//takes ownership - responisble for cleaning up the memory
@@ -42,4 +43,13 @@ Pipeline::~Pipeline(){
     for(auto& i: this->steps){
         delete i;
     }
+}
+
+RunCheckpoint* Pipeline::createCheckpoint() {
+    return new RunCheckpoint(this->stage, this->records);
+}
+
+void Pipeline::restore(RunCheckpoint* cp) {
+    this->stage = cp->getStage();
+    this->records = cp->getRecords();
 }

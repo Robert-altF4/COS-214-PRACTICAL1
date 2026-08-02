@@ -1,14 +1,14 @@
 #ifndef TRANSFORMATIONREGISTRY_H
 #define TRANSFORMATIONREGISTRY_H
 
-#include <vector>;
-#include <string>;
-#include <iostream>;
-#include <map>;
-#include "Transformation.h";
+#include <vector>
+#include <string>
+#include <iostream>
+#include <map>
+#include "Transformation.h"
 
 
-class TransformationRegistry : Transformation {
+class TransformationRegistry {
     public: 
         void registerStep(std::string, Transformation*);
         Transformation* create(std::string);

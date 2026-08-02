@@ -3,7 +3,7 @@
 
 #include "Connector.h"
 
-class RestApiConnector : public Connector{
+class RestApiConnector : public Connector {
     public:
         virtual std::vector<std::string> extract();
         RestApiConnector();

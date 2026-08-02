@@ -10,12 +10,8 @@ class CheckpointManager{
         void save(RunCheckpoint*);
         RunCheckpoint* undo();
         ~CheckpointManager();
-
-
+    private:
+        std::vector<RunCheckpoint*> history;
 };
-
-
-
-
 
 #endif

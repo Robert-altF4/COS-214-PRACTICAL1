@@ -6,6 +6,9 @@ class BatchPipeline : public Pipeline {
     protected:
         void extract();
         void load();
+
+    public:
+        BatchPipeline(ConnectorFactory*);
 };
 
 #endif

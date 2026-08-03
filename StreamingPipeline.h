@@ -6,6 +6,9 @@ class StreamingPipeline : public Pipeline {//*
     protected:
         void extract();
         void load();
+    
+    public:
+        StreamingPipeline(ConnectorFactory*);
 };
 
 #endif

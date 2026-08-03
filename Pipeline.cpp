@@ -43,3 +43,18 @@ Pipeline::~Pipeline(){
         delete i;
     }
 }
+
+
+
+//big gem
+
+RunCheckpoint* Pipeline::createCheckpoint() {
+    // Returns a new Memento containing the current state
+    return new RunCheckpoint(this->stage, this->records);
+}
+
+void Pipeline::restore(RunCheckpoint* cp) {
+    // Restores the state from the provided Memento
+    this->stage = cp->getStage();
+    this->records = cp->getRecords();
+}

@@ -1,5 +1,8 @@
 #include "BatchPipeline.h"
 
+BatchPipeline::BatchPipeline(ConnectorFactory* x):Pipeline(x){
+    
+}
 void BatchPipeline::extract(){
     Connector* created = this->factory->createConnector();
     this->records = created->extract();

@@ -1,10 +1,10 @@
 #ifndef TRANSFORMATION_H
 #define TRANSFORMATION_H
 
-#include <vector>;
-#include <string>;
-#include <iostream>;
-#include <map>;
+#include <vector>
+#include <string>
+#include <iostream>
+#include <map>
 
 
 class Transformation {
@@ -18,14 +18,14 @@ class Transformation {
         virtual ~Transformation();
 };
 
-class AggregationByRegionStep : Transformation {
+class AggregationByRegionStep : public  Transformation {
     public: 
         AggregationByRegionStep();    
         Transformation* clone() override;
         std::vector<std::string> apply(std::vector<std::string>) override;
 };
 
-class DeduplicateStep : Transformation {
+class DeduplicateStep : public  Transformation {
     public: 
         DeduplicateStep();
         Transformation* clone() override;

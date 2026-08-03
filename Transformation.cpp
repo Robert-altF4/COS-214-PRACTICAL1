@@ -57,3 +57,6 @@ vector<string> DeduplicateStep::apply(vector<string> records)
     return n_records;
 }
 
+Transformation::~Transformation() {
+}
+

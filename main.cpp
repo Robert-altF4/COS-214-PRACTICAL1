@@ -20,30 +20,13 @@ int main() {
     pipeline->run();
     RunCheckpoint* checkpoint = pipeline->createCheckpoint();
     cpManager.save(checkpoint);
-    // Transformation* missing = registry.create("does_not_exist");
-    // if (missing == nullptr) {
-    //     std::cout << " -> Successfully handled missing prototype (returned nullptr).\n";
-    // }
-    // registry.registerStep("dedup", new DeduplicateStep()); 
     RunCheckpoint* restoredCheckpoint = cpManager.undo();
     if (restoredCheckpoint != nullptr) {
         std::cout << " undo stage" << restoredCheckpoint->getStage() << "\n";
         std::cout << " record count " << restoredCheckpoint->getRecords().size() << "\n";
         pipeline->restore(restoredCheckpoint);
     }
-    // std::cout << "\n[Test 4] StreamingPipeline with RestApiFactory:\n";
-    // Pipeline* streamPipeline = new StreamingPipeline(new RestApiFactory());
-    // streamPipeline->run();
-    // Transformation* tempDedup = registry.create("dedup");
-    // std::vector<std::string> emptyList;
-    // std::vector<std::string> singleList = {"only_one"};
-    // std::vector<std::string> emptyRes = tempDedup->apply(emptyList);
-    // std::vector<std::string> singleRes = tempDedup->apply(singleList);
-    // std::cout << " -> Empty list dedup returned size: " << emptyRes.size() << "\n";
-    // std::cout << " -> Single list dedup returned size: " << singleRes.size() << "\n";
     delete pipeline;
     delete checkpoint; 
-    // delete streamPipeline;
-    // delete tempDedup;
     return 0;
 }

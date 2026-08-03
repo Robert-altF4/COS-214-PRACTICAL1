@@ -1,5 +1,7 @@
 #include "StreamingPipeline.h"
 
+StreamingPipeline::StreamingPipeline(ConnectorFactory* factory) : Pipeline(factory) {}
+
 void StreamingPipeline::extract(){
     Connector* created = this->factory->createConnector();
     this->records = created->extract();

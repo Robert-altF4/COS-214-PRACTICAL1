@@ -1,10 +1,10 @@
 #ifndef PIPELINE_H
 #define PIPELINE_H
 
-#include <vector>;
-#include <string>;
-#include <iostream>;
-#include <map>;
+#include <vector>
+#include <string>
+#include <iostream>
+#include <map>
 
 #include "Transformation.h"
 #include "ConnectorFactory.h"

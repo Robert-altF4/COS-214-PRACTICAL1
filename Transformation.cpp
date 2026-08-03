@@ -11,6 +11,8 @@ string Transformation::getName()
     return this->name;
 }
 
+Transformation::~Transformation() {}
+
 DeduplicateStep::DeduplicateStep() : Transformation("dedup") {}
 
 AggregationByRegionStep::AggregationByRegionStep() : Transformation("aggregate") {}
@@ -46,7 +48,7 @@ vector<string> DeduplicateStep::apply(vector<string> records)
     vector<string> n_records;
     n_records.push_back(records[0]);
     int initial = 0;
-    for (int i = 1; i<records.size(); i++)
+    for (size_t i = 1; i<records.size(); i++)
     {
         if (records[i] != n_records[initial])
         {

@@ -16,15 +16,15 @@ int main() {
     Pipeline* pipeline = new BatchPipeline(new PostgresFactory());
     pipeline->addStep(registry.create("dedup"));
     pipeline->addStep(registry.create("aggregate"));
-    CheckpointManager cpManager;
+    CheckpointManager manage;
     pipeline->run();
     RunCheckpoint* checkpoint = pipeline->createCheckpoint();
-    cpManager.save(checkpoint);
-    RunCheckpoint* restoredCheckpoint = cpManager.undo();
-    if (restoredCheckpoint != nullptr) {
-        std::cout << " undo stage" << restoredCheckpoint->getStage() << "\n";
-        std::cout << " record count " << restoredCheckpoint->getRecords().size() << "\n";
-        pipeline->restore(restoredCheckpoint);
+    manage.save(checkpoint);
+    RunCheckpoint* restore = manage.undo();
+    if (restore != nullptr) {
+        std::cout << " undo stage" << restore->getStage() << "\n";
+        std::cout << " record count " << restore->getRecords().size() << "\n";
+        pipeline->restore(restore);
     }
     delete pipeline;
     delete checkpoint; 
